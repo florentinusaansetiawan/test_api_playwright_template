@@ -118,6 +118,16 @@ Jika nanti ditambahkan test berbasis browser, install browser Playwright dengan:
 playwright install
 ```
 
+## Smoke Suite yang Sudah Diverifikasi
+
+Workspace saat ini telah diverifikasi dengan menjalankan smoke suite secara berhasil:
+
+```powershell
+pytest -v .\test_suite\smoke\suite_smoke.py
+```
+
+Hal ini menandakan konfigurasi environment, fixture request, runner suite, dan alur eksekusi berbasis Excel sudah berjalan dengan benar pada setup saat ini.
+
 ## Cara Kerja Framework
 
 1. `conftest.py` membaca flag `--env` dan memuat konfigurasi YAML yang sesuai melalui `utils/config.py`.

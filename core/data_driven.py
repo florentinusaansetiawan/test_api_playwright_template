@@ -62,6 +62,38 @@ class DataDriven:
             }
 
         # ==================================================
+        # VALIDATE METHOD
+        # ==================================================
+
+        method = final_data.get("method")
+
+        if not method:
+
+            raise ValueError(
+                "Method is required in Excel data."
+            )
+
+        method = str(
+            method
+        ).strip().upper()
+
+        # ==================================================
+        # VALIDATE PATH
+        # ==================================================
+
+        path = final_data.get("path")
+
+        if not path:
+
+            raise ValueError(
+                "Path is required in Excel data."
+            )
+
+        path = str(
+            path
+        ).strip()
+
+        # ==================================================
         # CONTEXT
         # ==================================================
 
@@ -77,9 +109,9 @@ class DataDriven:
 
             context=context,
 
-            method=final_data["method"],
+            method=method,
 
-            path=final_data["path"],
+            path=path,
 
             # ==================================================
             # HEADERS
@@ -154,6 +186,14 @@ class DataDriven:
         """
         Merge default test case data with
         data-driven data from Excel.
+
+        METHOD and PATH must come from Excel.
+
+        Example Excel:
+
+            method = GET
+            path   = /booking/2
+
         """
 
         result = copy.deepcopy(
@@ -174,7 +214,11 @@ class DataDriven:
         # ==================================================
 
         if not data:
-            return result
+
+            raise ValueError(
+                "Excel test data is required. "
+                "Method and path must be provided from Excel."
+            )
 
         # ==================================================
         # EXECUTE
@@ -185,6 +229,34 @@ class DataDriven:
             result["execute"] = str(
                 data["execute"]
             ).strip().upper()
+
+        # ==================================================
+        # METHOD
+        # ==================================================
+
+        if data.get("method") is not None:
+
+            method = str(
+                data["method"]
+            ).strip().upper()
+
+            if method:
+
+                result["method"] = method
+
+        # ==================================================
+        # PATH
+        # ==================================================
+
+        if data.get("path") is not None:
+
+            path = str(
+                data["path"]
+            ).strip()
+
+            if path:
+
+                result["path"] = path
 
         # ==================================================
         # BODY OVERRIDE
@@ -322,31 +394,6 @@ class DataDriven:
     ):
         """
         Deep merge override data into base data.
-
-        Example:
-
-        base:
-        {
-            "body": {
-                "booking.firstname": "Jim",
-                "booking.lastname": "Brown"
-            }
-        }
-
-        override:
-        {
-            "body": {
-                "booking.firstname": "Aan"
-            }
-        }
-
-        Result:
-        {
-            "body": {
-                "booking.firstname": "Aan",
-                "booking.lastname": "Brown"
-            }
-        }
         """
 
         if not isinstance(
@@ -415,6 +462,7 @@ class DataDriven:
             return value
 
         if value is None:
+
             return None
 
         if isinstance(
@@ -425,6 +473,7 @@ class DataDriven:
             value = value.strip()
 
             if not value:
+
                 return None
 
             try:

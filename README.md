@@ -118,6 +118,16 @@ If browser-based tests are added later, install Playwright browsers:
 playwright install
 ```
 
+## Verified Smoke Run
+
+The current workspace was verified by running the smoke suite successfully:
+
+```powershell
+pytest -v .\test_suite\smoke\suite_smoke.py
+```
+
+This confirms the environment configuration, request fixture, suite runner, and Excel-driven execution flow are working in the current setup.
+
 ## How the Framework Works
 
 1. `conftest.py` reads the `--env` flag and loads the matching YAML config via `utils/config.py`.
